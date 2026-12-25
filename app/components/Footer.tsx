@@ -1,3 +1,5 @@
+import { basePath } from "../lib/path";
+
 export function Footer() {
   return (
     <footer class="site-footer">
@@ -30,6 +32,9 @@ export function Footer() {
             rel="noopener noreferrer"
           >
             Issues
+          </a>
+          <a href={basePath("/privacy")} class="footer-link">
+            Privacy
           </a>
         </div>
       </div>
