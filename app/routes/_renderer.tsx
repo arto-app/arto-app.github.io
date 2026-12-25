@@ -4,6 +4,9 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { basePath } from "../lib/path";
 
+// Shared by the lambdalisue.com sites; Google Analytics tells them apart by hostname.
+const gtmContainer = "GTM-5K4BML99";
+
 declare module "hono" {
   interface ContextRenderer {
     (
@@ -57,7 +60,7 @@ export default jsxRenderer(({ children, title, current }) => {
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TH8PDGRD');`,
+})(window,document,'script','dataLayer','${gtmContainer}');`,
             }}
           />
         )}
@@ -67,7 +70,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {import.meta.env.PROD && (
           <noscript>
             <iframe
-              src="https://www.googletagmanager.com/ns.html?id=GTM-TH8PDGRD"
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmContainer}`}
               height="0"
               width="0"
               style={{ display: "none", visibility: "hidden" }}

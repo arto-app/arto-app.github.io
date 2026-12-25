@@ -33,6 +33,7 @@ app/
     ├── index.tsx     # Home page (landing page)
     ├── features/     # Features page
     ├── versions/     # Which Arto version the site describes
+    ├── privacy/      # What the site measures about a visit
     └── install/      # Install page
 
 public/               # Static assets (served as-is)
