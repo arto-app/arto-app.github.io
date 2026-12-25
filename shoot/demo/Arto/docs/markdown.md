@@ -6,7 +6,7 @@ The constructs GitHub's dialect carries, close enough together to see at once.
 
 *Emphasis*, **strong**, ~~struck through~~, `inline code`, and a
 [relative link](rendering.md). A bare URL becomes one too:
-https://arto-app.github.io
+https://arto.lambdalisue.com
 
 ## Lists
 

@@ -35,8 +35,8 @@ export default jsxRenderer(({ children, title, current }) => {
           property="og:description"
           content="Arto renders Markdown the way GitHub does — locally and offline, in a desktop app built for reading rather than for editing."
         />
-        <meta property="og:image" content="https://arto-app.github.io/images/og-image.png" />
-        <meta property="og:url" content="https://arto-app.github.io/" />
+        <meta property="og:image" content="https://arto.lambdalisue.com/images/og-image.png" />
+        <meta property="og:url" content="https://arto.lambdalisue.com/" />
         <meta property="og:site_name" content="Arto" />
 
         {/* Twitter Card */}
@@ -46,7 +46,7 @@ export default jsxRenderer(({ children, title, current }) => {
           name="twitter:description"
           content="Arto renders Markdown the way GitHub does — locally and offline, in a desktop app built for reading rather than for editing."
         />
-        <meta name="twitter:image" content="https://arto-app.github.io/images/og-image.png" />
+        <meta name="twitter:image" content="https://arto.lambdalisue.com/images/og-image.png" />
 
         <title>{title}</title>
         <link rel="icon" href={basePath("/images/logo.svg")} type="image/svg+xml" />

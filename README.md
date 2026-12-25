@@ -1,6 +1,6 @@
 # Arto Site
 
-Product website for Arto. Published at [arto-app.github.io](https://arto-app.github.io).
+Product website for Arto. Published at [arto.lambdalisue.com](https://arto.lambdalisue.com).
 
 ## Tech Stack
 
