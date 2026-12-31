@@ -14,20 +14,43 @@ export type ArtoSyncLogEntry = {
 };
 
 export const artoReferenceBaseline: ArtoReference = {
-  version: "v0.36.0",
-  commit: "0910e5ceaf427062f9b2b987ecb09ec9b8fa5386",
-  date: "2026-09-10",
+  version: "v0.39.1",
+  commit: "96ac56c4babfa6e883c4fd84626b3cf3d1814392",
+  date: "2026-09-27",
   note: "Version reflected by the previous website update.",
 };
 
 export const artoReferenceCurrent: ArtoReference = {
-  version: "v0.39.1",
-  commit: "96ac56c4babfa6e883c4fd84626b3cf3d1814392",
-  date: "2026-09-27",
+  version: "v0.53.0",
+  commit: "60eb7cb2f2970b0fdbf5ef68d91156776525d316",
+  date: "2026-12-31",
   note: "Latest Arto release used for this website refresh.",
 };
 
 export const artoSyncLog: ArtoSyncLogEntry[] = [
+  {
+    date: "2026-12-31",
+    targetVersion: "v0.53.0",
+    targetCommit: "60eb7cb2f2970b0fdbf5ef68d91156776525d316",
+    summary:
+      "Update website content from Arto v0.39.1 to v0.53.0: extensions, Built-in lenses, editor themes, the reader's own stylesheet, and what an agent can do with Arto.",
+    changes: [
+      "Documented extensions: the Slite driver and the engine behind the Built-in lenses are programs Arto fetches from their GitHub releases when the reader adds them in Preferences, and neither is included with Arto any more.",
+      "Documented mounted sources — a knowledge base or a wiki read through a driver, shown in the panel and read like files, never written to — and that a source whose driver is not installed stays out of the panel until it is.",
+      "Documented Built-in lenses: PLaMo translating between Japanese and English, or a GGUF chat model, run on this computer by arto-engine-llama — on Apple silicon through Metal, on Windows and Linux through native llama.cpp on the processor or Vulkan — with the text never leaving the machine.",
+      "Documented the editor themes beside GitHub's: Nightfox, Tokyo Night, Catppuccin, Gruvbox, Kanagawa, Rosé Pine, Dracula, Nord, Everforest, One Half, Melange and Zenbones.",
+      "Documented custom.css beside config.json, applied after Arto's own stylesheet in every window and reapplied on save, and the selectors and colour properties it may rely on.",
+      "Documented keys.toml, which names a preset — Default, Vim, Emacs or Clear — and holds only the reader's changes to it, in place of mappings.json.",
+      "Documented arto mcp and the Claude Code plugin: an agent opening a document in front of the reader, seeing where they are, moving them, reading their selection and picturing a block.",
+      "Documented ticking a task list checkbox in the file, the one thing reading writes back, and that Preferences turns it off.",
+      "Documented Export as PDF on macOS as one long page in the theme on screen, and printing with code wrapped and headings kept with their text.",
+      "Documented the interface in English or Japanese, following the system or the reader's choice.",
+      "Noted that Mermaid diagrams are drawn by Pele rather than Mermaid.js, in the app, arto page, Quick Look, previews and the viewer window alike.",
+      "Noted html-embed fences drawn as the figure they hold, a video uploaded to GitHub played where its URL stands, and a leading ~ in path settings.",
+      "Updated installation: releases built for Apple silicon and signed with one self-signed certificate, Nix on Linux adding a launcher entry, and the two extensions to add after installing.",
+      "Stopped calling Arto a beta and describing it as a reproduction of GitHub's rendering; it is a desktop app for reading Markdown, locally and offline.",
+    ],
+  },
   {
     date: "2026-09-27",
     targetVersion: "v0.39.1",

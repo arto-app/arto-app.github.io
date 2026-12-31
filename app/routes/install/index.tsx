@@ -24,9 +24,13 @@ export default createRoute((c) => {
       <section class="doc-section">
         <h2 class="doc-section-title">macOS</h2>
         <p class="doc-p">
-          Install with the Homebrew tap. Arto is not signed or notarized with
-          an Apple Developer ID, so the tap removes the quarantine attribute
-          that would otherwise stop macOS from opening it.
+          Releases are built for Apple silicon Macs. Install with the Homebrew
+          tap. Arto is not signed or notarized with an Apple Developer ID, so
+          the tap removes the quarantine attribute that would otherwise stop
+          macOS from opening it. Every release is signed by the same
+          self-signed certificate, so an update keeps what you allowed the
+          previous one to do — reading the API keys Arto keeps in the keychain,
+          say.
         </p>
         <div class="figure">
           <CodeBlock
@@ -196,7 +200,11 @@ sudo pacman -S webkit2gtk-4.1           # Arch`}
       <section class="doc-section">
         <h2 class="doc-section-title">Nix</h2>
         <p class="doc-p">
-          Nix works on both macOS and Linux. To try Arto without installing it:
+          Nix works on Apple silicon Macs and on Linux. The app bundle it builds
+          on macOS has no Quick Look preview — install with Homebrew for that.
+          On Linux the package puts Arto in the desktop's application launcher,
+          with its icon, and offers it as an application for Markdown files. To
+          try Arto without installing it:
         </p>
         <div class="figure">
           <CodeBlock label="Terminal" code="nix run github:arto-app/Arto" />
@@ -242,8 +250,9 @@ environment.systemPackages = [ inputs.arto.packages.\${system}.default ];`}
               <tr>
                 <td>macOS</td>
                 <td>
-                  <strong>Supported.</strong> Developed and tested here, and the
-                  only platform with Quick Look integration.
+                  <strong>Supported on Apple silicon.</strong> Developed and
+                  tested here, and the only platform with Quick Look
+                  integration.
                 </td>
               </tr>
               <tr>
@@ -290,7 +299,8 @@ environment.systemPackages = [ inputs.arto.packages.\${system}.default ];`}
             code={`arto README.md            # open a file
 arto docs/                # open a directory in the panel
 arto --behind NOTES.md    # open without taking the focus
-arto page README.md > README.html`}
+arto page README.md > README.html
+arto mcp --allow ~/notes  # serve an agent's MCP client`}
           />
         </div>
         <p class="doc-p doc-muted">
@@ -302,8 +312,9 @@ arto page README.md > README.html`}
           >
             CLI documentation
           </a>
-          , where <code class="doc-code">config.json</code> lives and what it
-          holds in the{" "}
+          , where <code class="doc-code">config.json</code> and{" "}
+          <code class="doc-code">custom.css</code> live and what they hold in
+          the{" "}
           <a
             href="https://github.com/arto-app/Arto/blob/main/docs/spec/configuration.md"
             target="_blank"
@@ -311,13 +322,87 @@ arto page README.md > README.html`}
           >
             configuration documentation
           </a>
-          , and the shortcut file format in the{" "}
+          , the shortcut file format in the{" "}
           <a
             href="https://github.com/arto-app/Arto/blob/main/docs/spec/keybindings.md"
             target="_blank"
             rel="noopener noreferrer"
           >
             keybindings documentation
+          </a>
+          , and what an agent may do with Arto in the{" "}
+          <a
+            href="https://github.com/arto-app/Arto/blob/main/docs/spec/mcp.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MCP documentation
+          </a>
+          .
+        </p>
+      </section>
+
+      <section class="doc-section" id="extensions">
+        <h2 class="doc-section-title">Extensions</h2>
+        <p class="doc-p">
+          Two parts of Arto arrive as extensions: programs released on GitHub
+          that Arto fetches and runs for you, only when you ask and never at
+          launch. Everything else works without them.
+        </p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>For</th>
+                <th>Add in</th>
+                <th>Repository</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reading a Slite workspace</td>
+                <td>Preferences → Drivers</td>
+                <td>
+                  <code class="doc-code">arto-app/arto-driver-slite</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  The Built-in lenses — PLaMo translation and local chat models
+                </td>
+                <td>Preferences → Lenses</td>
+                <td>
+                  <code class="doc-code">arto-app/arto-engine-llama</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="doc-p">
+          Name the repository and Arto shows what it found — the extension's
+          name, its version and where it comes from — and installs the release
+          you were shown only after you accept. It is updated only when you
+          check for updates and accept what was found.
+        </p>
+        <div class="callout callout-warn">
+          <p class="callout-title">Trust</p>
+          <p>
+            An extension is a program that runs with your own permissions: it
+            can read and write what you can, and use the network. Whoever
+            controls the repository decides what is installed, so add only
+            those you trust.
+          </p>
+        </div>
+        <p class="doc-p doc-muted">
+          The engine needs an x86-64 processor with AVX2 or an arm64 one with
+          the dot product instructions on Windows and Linux; Preferences says so
+          when the processor is too old. How an extension is released is in the{" "}
+          <a
+            href="https://github.com/arto-app/Arto/blob/main/docs/spec/extensions.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            extensions documentation
           </a>
           .
         </p>

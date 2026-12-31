@@ -76,7 +76,8 @@ export default createRoute((c) => {
             <p class="term-desc">
               Headings, lists, tables, task lists, footnotes, strikethrough,
               autolinks and heading slugs, drawn with GitHub's own stylesheet so
-              a document looks the way it will on the web.
+              a document looks the way it will on the web. A video uploaded to
+              GitHub plays where its URL stands.
             </p>
           </Term>
 
@@ -182,9 +183,10 @@ export default createRoute((c) => {
               Markdown is a family of dialects, so the extensions are switches
               rather than assumptions: bare URLs as links, math, wiki links,
               superscript and subscript, definition lists, heading attributes
-              and permalinks, smart punctuation, CJK emphasis, and whether raw
-              HTML is filtered, passed through, or escaped so the markup itself
-              shows. Filtered — the default — also takes out event handlers and{" "}
+              and permalinks, smart punctuation, CJK emphasis, Zenn's{" "}
+              <code class="doc-code">html-embed</code> fences drawn as the figure
+              they hold in a frame that runs no script, and whether raw HTML is
+              filtered, passed through, or escaped so the markup itself shows. Filtered — the default — also takes out event handlers and{" "}
               <code class="doc-code">javascript:</code> links, not only the tags
               GitHub strips.
             </p>
@@ -261,6 +263,17 @@ export default createRoute((c) => {
               A highlight is found again by its words rather than by where it
               was, so it survives edits above it in the file; if its text is
               gone, Arto says so instead of marking the wrong place.
+            </p>
+          </Term>
+
+          <Term name="Ticking a task">
+            <p class="term-desc">
+              A click on a task list checkbox ticks the task in its file — the
+              one thing reading writes back. Only that task's{" "}
+              <code class="doc-code">[ ]</code> or{" "}
+              <code class="doc-code">[x]</code> changes, nothing is written if
+              the file moved under the page, and the Reading pane turns it off
+              for a document that is not yours to tick.
             </p>
           </Term>
 
@@ -414,6 +427,17 @@ export default createRoute((c) => {
               reading and the notes you are reading it against sit in the same
               tree. Folders you keep returning to are bookmarked below the one
               you are in.
+            </p>
+          </Term>
+
+          <Term name="Documents that are not files">
+            <p class="term-desc">
+              A knowledge base or a wiki mounts as a source below the folders:
+              its pages show in the panel's tree, open, search and link the way
+              files do, and keep their place in the history, the stars and the
+              highlights. A driver for the service does the reading — Slite's is
+              an extension added once in Preferences → Drivers — and nothing is
+              written back or copied onto disk.
             </p>
           </Term>
 
@@ -708,8 +732,10 @@ export default createRoute((c) => {
           >
             <p class="term-desc">
               Flowcharts, sequence diagrams, state diagrams and the rest, drawn
-              by <Ext href="https://mermaid.js.org/">Mermaid</Ext> in the page as
-              you reach them.
+              by <Ext href="https://pele.run/">Pele</Ext> in the page as you
+              reach them — in the app, <code class="doc-code">arto page</code>,
+              Quick Look, a link preview and the viewer window alike — and
+              repainted rather than redrawn when the theme changes.
             </p>
           </Term>
 
@@ -793,8 +819,12 @@ export default createRoute((c) => {
               <code class="doc-code">claude</code> and{" "}
               <code class="doc-code">codex</code> are run as they are installed,
               with their tools off; a model under Ollama, any OpenAI-compatible
-              server, or a program of your own can be named instead. Preferences
-              → Lenses starts one from a recipe that leaves only the blanks to
+              server, or a program of your own can be named instead. Or{" "}
+              <strong>Built-in</strong>: a model on this computer, with no
+              server and no key — PLaMo translating between Japanese and
+              English, or a GGUF chat model you choose — run by an engine
+              extension added once in Preferences → Lenses. Preferences → Lenses
+              also starts a lens from a recipe that leaves only the blanks to
               fill, and a server's API key goes to the system's credential
               store rather than into <code class="doc-code">config.json</code>.
             </p>
@@ -804,9 +834,9 @@ export default createRoute((c) => {
             <p class="term-desc">
               A lens runs only when you open it, and hands the text only to
               what you configured — an Ollama server on your own machine keeps
-              it there. Searching the web or reading the files beside the
-              document are allowed per lens, one at a time, and off unless you
-              turn them on.
+              it there, and a Built-in model never sends it anywhere. Searching
+              the web or reading the files beside the document are allowed per
+              lens, one at a time, and off unless you turn them on.
             </p>
           </Term>
 
@@ -830,7 +860,7 @@ export default createRoute((c) => {
         </p>
         <div class="term-list">
           <Term
-            name="GitHub's own themes"
+            name="GitHub's themes, and the editors'"
             figure={
               <ShotFigure
                 name="preferences"
@@ -840,11 +870,34 @@ export default createRoute((c) => {
             }
           >
             <p class="term-desc">
-              Light and dark defaults, dimmed, high contrast, and the
+              GitHub's light and dark defaults, dimmed, high contrast, and the
               colour-vision themes — with a separate choice for light mode and
               dark mode, and the system deciding which applies. Each card is
               painted by the theme it names, down to the five semantic hues,
               which is where the themes actually part company.
+            </p>
+            <p class="term-desc">
+              Beside them stand the editors' themes: Nightfox and its family,
+              Tokyo Night, Catppuccin, Gruvbox and Gruvbox Material, Kanagawa,
+              Rosé Pine, Dracula, Nord, Everforest, One Half, Melange and
+              Zenbones. Each keeps its own background, with its other colours
+              darkened or lightened where text would otherwise be hard to read;
+              their sources and licences are listed under About.
+            </p>
+          </Term>
+
+          <Term name="Your own stylesheet">
+            <p class="term-desc">
+              A <code class="doc-code">custom.css</code> beside{" "}
+              <code class="doc-code">config.json</code> is applied after Arto's
+              own stylesheet in every window — documents, Preferences, the
+              viewers — the moment it is saved, and taking it away brings Arto's
+              look back. The Appearance pane says where the file is and starts
+              one with its examples commented out.{" "}
+              <code class="doc-code">html[data-theme]</code>,{" "}
+              <code class="doc-code">.markdown-body</code> and Primer's colour
+              properties are what a stylesheet may rely on; anything else may
+              change in any release.
             </p>
           </Term>
 
@@ -896,9 +949,11 @@ export default createRoute((c) => {
               fields answer to bindings too, not only the document.
             </p>
             <p class="term-desc">
-              They live in <code class="doc-code">mappings.json</code>, beside{" "}
-              <code class="doc-code">config.json</code>, if you would rather
-              edit the file.
+              They live in <code class="doc-code">keys.toml</code>, beside{" "}
+              <code class="doc-code">config.json</code>, as your changes to a
+              preset: the file names the preset and holds only what differs from
+              it, so a preset that changes in a later version of Arto still
+              reaches you.
             </p>
           </Term>
 
@@ -909,7 +964,17 @@ export default createRoute((c) => {
               it is saved, so a change needs no restart. The file names its own
               JSON Schema, so an editor that reads one completes every key,
               explains it on hover, and flags a misspelled one before Arto
-              silently drops it.
+              silently drops it. A path in it may start with{" "}
+              <code class="doc-code">~</code>, so the same file names the same
+              folder on machines whose home directories differ.
+            </p>
+          </Term>
+
+          <Term name="In English or Japanese">
+            <p class="term-desc">
+              Arto's own words — menus, preferences, messages — follow the
+              system, or the language you choose. Documents are never
+              translated unless a lens is asked to.
             </p>
           </Term>
 
@@ -922,8 +987,11 @@ export default createRoute((c) => {
 
           <Term name="Print and PDF">
             <p class="term-desc">
-              <kbd>⌘P</kbd> prints the rendered document, or saves it as a PDF,
-              through a stylesheet made for paper.
+              <kbd>⌘P</kbd> prints the rendered document through a stylesheet
+              made for paper — long lines of code wrapped, no heading left alone
+              at the foot of a page. On macOS, <strong>Export as PDF…</strong>{" "}
+              saves it instead as one long page that looks the way it does on
+              screen, theme included, as wide as your text is set.
             </p>
           </Term>
 
@@ -940,10 +1008,22 @@ export default createRoute((c) => {
       <section class="doc-section">
         <h2 class="doc-section-title">Beyond the window</h2>
         <p class="doc-section-lead">
-          A command that hands files over, and a renderer that needs no app at
-          all.
+          A command that hands files over, an agent that uses Arto as its
+          display, and a renderer that needs no app at all.
         </p>
         <div class="term-list">
+          <Term name="A display for an agent">
+            <p class="term-desc">
+              <code class="doc-code">arto mcp</code> is a Model Context Protocol
+              server. An agent — Claude Code through the plugin in Arto's own
+              repository, or any MCP client — can open a file under the
+              directories you allow, see what you are reading and where, move
+              you to a heading or a search hit, read what you selected, and take
+              a picture of a block to check how it came out. Other programs can
+              do the same over Arto's local socket.
+            </p>
+          </Term>
+
           <Term name="Single instance">
             <p class="term-desc">
               <code class="doc-code">arto</code> routes to the process already
@@ -1013,10 +1093,11 @@ export default createRoute((c) => {
               <Ext href="https://katex.org/">katex.org</Ext>
             </p>
           </Term>
-          <Term name="Mermaid">
+          <Term name="Pele">
             <p class="term-desc">
-              Draws the diagrams, in the page and in their own viewer window.{" "}
-              <Ext href="https://mermaid.js.org/">mermaid.js.org</Ext>
+              Draws the Mermaid diagrams, in the page and in their own viewer
+              window, and repaints them when the theme changes.{" "}
+              <Ext href="https://pele.run/">pele.run</Ext>
             </p>
           </Term>
         </div>
