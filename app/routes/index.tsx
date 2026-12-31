@@ -73,10 +73,10 @@ export default createRoute((c) => {
           <div class="lp-hero-icon">
             <Shot name="header" alt="Arto" />
           </div>
-          <span class="doc-eyebrow">Beta · macOS, Linux, Windows</span>
-          <h1 class="doc-title">Markdown, the way GitHub draws it</h1>
+          <span class="doc-eyebrow">macOS · Linux · Windows</span>
+          <h1 class="doc-title">A desktop app for reading Markdown</h1>
           <p class="doc-lead">
-            A desktop reader that renders your Markdown locally and offline —
+            It renders your Markdown locally and offline, in GitHub's dialect —
             diagrams, formulas, alerts and all — with none of the editor around
             it.
           </p>
@@ -280,8 +280,9 @@ export default createRoute((c) => {
               you are — prose, code and Japanese each counted at their own pace.
             </Card>
             <Card title="Lenses">
-              A translation, a summary or notes from Claude, Codex or a local
-              model, shown with the text — sent nowhere until you open one.{" "}
+              A translation, a summary or notes from Claude, Codex, a server you
+              name or a model on this computer, shown with the text — sent
+              nowhere until you open one.{" "}
               <a href={basePath("/lenses")}>More on lenses</a>
             </Card>
           </div>
@@ -294,8 +295,11 @@ export default createRoute((c) => {
             <h2 class="lp-band-title">It looks like your machine</h2>
             <p class="lp-band-lead">
               GitHub's own themes — dimmed, high contrast and the colour-vision
-              ones included — with a separate choice for light and dark, and the
-              system deciding which applies.
+              ones included — and the editors' — Nightfox, Tokyo Night,
+              Catppuccin, Gruvbox, Kanagawa, Rosé Pine, Dracula, Nord and more —
+              with a separate choice for light and dark, and the system deciding
+              which applies. A stylesheet of your own goes on top of any of
+              them.
             </p>
           </div>
           <div class="figure-pair">
@@ -333,8 +337,9 @@ export default createRoute((c) => {
               at the top.
             </Card>
             <Card title="Your keys">
-              Default, Vim and Emacs presets, every binding editable, chord
-              sequences supported.
+              Default, Vim, Emacs and Clear presets, every binding editable,
+              chord sequences supported — and <code>keys.toml</code> holds only
+              what you changed.
             </Card>
             <Card title="Standalone pages">
               <code>arto page README.md</code> writes one self-contained HTML
@@ -343,6 +348,20 @@ export default createRoute((c) => {
             <Card title="Quick Look">
               On macOS, <kbd>Space</kbd> on a Markdown file previews it rendered
               — in Finder's preview pane too.
+            </Card>
+            <Card title="Your own stylesheet">
+              A <code>custom.css</code> beside <code>config.json</code> is
+              applied after Arto's own in every window, the moment it is saved.
+            </Card>
+            <Card title="Documents from a service">
+              A knowledge base or a wiki mounts as a source in the panel through
+              a driver you add — Slite's is the first — and is read, never
+              written.
+            </Card>
+            <Card title="A display for an agent">
+              <code>arto mcp</code> lets an agent open a document in front of
+              you, see where you are, and picture a block to check how it came
+              out.
             </Card>
           </div>
         </div>
@@ -382,12 +401,9 @@ export default createRoute((c) => {
             >
               Typesets the maths, in the page, as you reach it.
             </Card>
-            <Card
-              title="Mermaid"
-              href="https://mermaid.js.org/"
-              linkLabel="mermaid.js.org"
-            >
-              Draws the diagrams, and the ones in their own viewer window.
+            <Card title="Pele" href="https://pele.run/" linkLabel="pele.run">
+              Draws the Mermaid diagrams, in the page and in their own viewer
+              window, and repaints them when the theme changes.
             </Card>
           </div>
         </div>

@@ -41,8 +41,8 @@ export default createRoute((c) => {
         <h1 class="doc-title">Read it through a lens</h1>
         <p class="doc-lead">
           A lens hands the document you are reading to an agent you chose —
-          Claude, Codex, a model on your own machine, or a program of your own —
-          and shows its answer with the text: a translation in the document's
+          Claude, Codex, a server you name, a model on your own machine, or a
+          program of your own — and shows its answer with the text: a translation in the document's
           places, a summary on request, a note beside each paragraph. The file
           itself is never changed.
         </p>
@@ -73,9 +73,10 @@ export default createRoute((c) => {
           <p>
             Arto reaches out to nothing on its own. A lens runs only when you
             open it, and only what you configured it with is handed the text it
-            looks at — a program on your machine, or the server you named.
-            Whether the text leaves the machine is up to what you chose: an
-            Ollama server on your own machine keeps it there.
+            looks at — a model on this computer, a program on your machine, or
+            the server you named. Whether the text leaves the machine is up to
+            what you chose: a Built-in model or an Ollama server on your own
+            machine keeps it there.
           </p>
         </div>
       </section>
@@ -198,6 +199,16 @@ export default createRoute((c) => {
             <tbody>
               <tr>
                 <td>
+                  <code class="doc-code">builtin</code>
+                </td>
+                <td>
+                  A model on this computer — PLaMo for translation, or a GGUF
+                  chat model — run by the engine extension, with no server and
+                  no key
+                </td>
+              </tr>
+              <tr>
+                <td>
                   <code class="doc-code">claude</code>
                 </td>
                 <td>
@@ -239,6 +250,32 @@ export default createRoute((c) => {
           </table>
         </div>
         <div class="term-list">
+          <Term name="Built-in: a model on this computer">
+            <p class="term-desc">
+              Built-in runs a model without a model server or an API key. The
+              model runs in an engine, an extension added once in Preferences →
+              Lenses —{" "}
+              <Ext href="https://github.com/arto-app/arto-engine-llama">
+                arto-engine-llama
+              </Ext>
+              , built on llama.cpp — which Arto starts when a Built-in lens
+              needs it and stops after a while unused. On a Mac the model runs
+              on Apple silicon's GPU through Metal. On Windows and Linux it runs
+              natively on the processor, or through Vulkan where there is a GPU
+              for it, which has not yet been tried on real hardware; when the
+              GPU fails, the work is done again on the processor. The text
+              never leaves the computer.
+            </p>
+            <p class="term-desc">
+              <strong>Translate the page</strong> uses PLaMo this way: the
+              recipe offers the model's download and the direction — Japanese
+              and English, either way — before adding the lens, and keeps code,
+              formulas and link targets as written while the prose is
+              translated. Any other lens can name a GGUF chat model of your own
+              instead.
+            </p>
+          </Term>
+
           <Term name="Your sign-in, your keys">
             <p class="term-desc">
               <code class="doc-code">claude</code> and{" "}
@@ -365,6 +402,14 @@ export default createRoute((c) => {
       "agent": "ollama",
       "model": "qwen3:4b-instruct",
       "prompt": "Translate the text into Japanese. Keep its structure exactly and translate the prose only. Write the translated document and nothing else."
+    },
+    {
+      "id": "translate",
+      "label": "Translate Japanese ⇄ English",
+      "display": "page",
+      "agent": "builtin",
+      "model": "plamo-3-translate-0.8b",
+      "translation": { "direction": "ja-en" }
     }
   ]
 }`}
